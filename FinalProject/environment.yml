@@ -1,0 +1,12 @@
+name: cspc
+channels:
+- conda-forge
+dependencies:
+- python=3.11
+- numpy
+- pandas
+- scipy
+- matplotlib
+- pytest
+- snakemake
+- pip

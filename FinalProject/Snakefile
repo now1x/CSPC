@@ -1,0 +1,35 @@
+rule all:
+    input:
+        "results/fit_summary.csv",
+        "results/stats_tests.csv",
+        "results/fig_series.png",
+        "results/fig_fit.png",
+        "results/fig_errors.png",
+
+rule prepare_data:
+    input:
+        "data/raw/AirQualityUCI.csv"
+    output:
+        "data/processed/air_quality_clean.csv"
+    shell:
+        "python src/prepare_data.py"
+
+rule fit_models:
+    input:
+        "data/processed/air_quality_clean.csv"
+    output:
+        "results/fit_summary.csv",
+        "results/stats_tests.csv"
+    shell:
+        "python src/fit_models.py"
+
+rule make_plots:
+    input:
+        "data/processed/air_quality_clean.csv",
+        "results/fit_summary.csv"
+    output:
+        "results/fig_series.png",
+        "results/fig_fit.png",
+        "results/fig_errors.png"
+    shell:
+        "PYTHONPATH=src python src/evaluate_and_plot.py"
